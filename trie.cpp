@@ -14,6 +14,12 @@ class TrieNode{
         }
         isEnd=false;
     }
+
+    ~TrieNode(){
+    for(int i = 0; i < 26; i++){
+        if(child[i]) delete child[i];
+    }
+}
     
 
 
@@ -61,13 +67,13 @@ bool startWith(TrieNode* root,string word){
 
 int main(){
     TrieNode* root=new TrieNode();
-    insert(root,"Chirayu");
-    cout<<search(root,"Chirayu")<<endl;;
-    cout<<startWith(root,"Chit")<<endl;
+    insert(root,"test");
+    cout<<search(root,"test")<<endl;
+    cout<<startWith(root,"tes")<<endl;
 
 
 
 
-
+    delete root;
     return 0;
 }
